@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srikar Sai P | Content Marketer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Cormorant+SC:wght@300;400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF8F4;
+      --cream2: #F3EFE8;
+      --cream3: #EBE6DC;
+      --ink: #1C1C1A;
+      --ink2: #3A3A36;
+      --green: #2C4A3E;
+      --green-light: #3D6B5A;
+      --amber: #C17D3C;
+      --muted: #8A8478;
+      --border: #DDD8CF;
+      --border-light: #EDE9E2;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── CURSOR ── */
+    .cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(44,74,62,0.3);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), width 0.3s, height 0.3s, border-color 0.3s;
+      transform: translate(-50%, -50%);
+    }
+    body:has(a:hover) .cursor-ring,
+    body:has(button:hover) .cursor-ring {
+      width: 56px; height: 56px;
+      border-color: rgba(44,74,62,0.5);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 5rem;
+      background: rgba(250,248,244,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-light);
+      transition: padding 0.3s;
+    }
+    nav.scrolled { padding: 1rem 5rem; }
+
+    .nav-logo {
+      font-family: 'Cormorant SC', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--green);
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+    .nav-links a {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--green);
+      color: var(--green) !important;
+      font-size: 0.73rem !important;
+      letter-spacing: 0.12em !important;
+      transition: background 0.2s, color 0.2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--green) !important; color: var(--cream) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 5rem 6rem;
+      position: relative;
+      max-width: 900px;
+    }
+
+    .hero-left { position: relative; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: riseIn 0.7s cubic-bezier(0.16,1,0.3,1) forwards 0.2s;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: var(--amber);
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(5rem, 11vw, 10.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      padding-bottom: 0.12em;
+      opacity: 0;
+      animation: riseIn 0.8s cubic-bezier(0.16,1,0.3,1) forwards 0.35s;
+    }
+    .hero-name em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .hero-divider {
+      width: 80px;
+      height: 2px;
+      background: var(--amber);
+      margin: 2.5rem 0;
+      opacity: 0;
+      animation: riseIn 0.6s ease forwards 0.55s;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--ink2);
+      max-width: 580px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: riseIn 0.7s cubic-bezier(0.16,1,0.3,1) forwards 0.65s;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 3rem;
+      opacity: 0;
+      animation: riseIn 0.7s cubic-bezier(0.16,1,0.3,1) forwards 0.8s;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 2rem;
+      background: var(--green);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--green-light); transform: translateY(-1px); }
+    .btn-primary svg { transition: transform 0.2s; }
+    .btn-primary:hover svg { transform: translateX(3px); }
+
+    .btn-link {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-link:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* Hero right panel — hidden */
+    .hero-right { display: none; }
+
+    .hero-location {
+      display: flex;
+      margin-top: 3rem;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: riseIn 0.6s ease forwards 1s;
+    }
+    .hero-location::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    /* ── ORNAMENTAL DIVIDER ── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0 5rem;
+    }
+    .ornament-line { flex: 1; height: 1px; background: var(--border); }
+    .ornament-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--border);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 5rem; }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: 'Cormorant SC', serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      color: var(--amber);
+      margin-bottom: 1.25rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--amber);
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      padding-bottom: 0.08em;
+    }
+    .section-heading em { font-style: italic; color: var(--green); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--cream2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      margin-top: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--ink2);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong { font-weight: 600; color: var(--ink); }
+
+    .about-aside { display: flex; flex-direction: column; gap: 2.5rem; }
+
+    .aside-card {
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      background: var(--cream);
+    }
+
+    .aside-card-label {
+      font-family: 'Cormorant SC', serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+    }
+
+    .aside-certifications { display: flex; flex-direction: column; gap: 1rem; }
+
+    .cert-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--ink2);
+      line-height: 1.5;
+    }
+    .cert-line::before {
+      content: '·';
+      color: var(--green);
+      flex-shrink: 0;
+      margin-top: 0.1em;
+    }
+
+    .aside-contact a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink2);
+      text-decoration: none;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border-light);
+      transition: color 0.2s;
+    }
+    .aside-contact a:last-child { border-bottom: none; }
+    .aside-contact a:hover { color: var(--green); }
+    .aside-contact svg { color: var(--green); flex-shrink: 0; }
+
+    /* ── PORTFOLIO ── */
+    #portfolio { background: var(--cream); }
+
+    .portfolio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-tab:hover { border-color: var(--green); color: var(--green); }
+    .filter-tab.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--cream);
+    }
+
+    /* Uniform grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+
+    .p-card {
+      background: var(--cream2);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      padding: 3rem;
+      border: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s;
+    }
+    .p-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .p-card:hover { background: var(--cream3); }
+    .p-card:hover::after { transform: scaleX(1); }
+
+
+    .p-cat {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.25rem;
+    }
+
+    .p-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      padding-bottom: 0.05em;
+    }
+
+    .p-card--featured .p-card-title {
+      font-size: 2.2rem;
+    }
+
+    .p-card-desc {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--ink2);
+      line-height: 1.75;
+      flex: 1;
+      margin-bottom: 2rem;
+    }
+
+    .p-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      transition: gap 0.2s;
+    }
+    .p-card:hover .p-card-link { gap: 0.85rem; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--cream2); }
+
+    .exp-grid {
+      margin-top: 4rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 4rem;
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .exp-item:first-child { padding-top: 0; }
+    .exp-item:last-child { border-bottom: none; }
+
+    .exp-sidebar {}
+
+    .exp-company {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1;
+      padding-bottom: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-period {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .exp-badge {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      background: rgba(44,74,62,0.08);
+      color: var(--green);
+      font-family: 'Cormorant SC', serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+    }
+
+    .exp-content {}
+
+    .exp-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 2rem;
+      padding-bottom: 0.06em;
+    }
+    .exp-role em { font-style: italic; color: var(--green); }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .exp-bullets li {
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--ink2);
+      line-height: 1.75;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    .exp-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.75em;
+      width: 8px; height: 1px;
+      background: var(--amber);
+    }
+    .exp-bullets strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--green); }
+    #skills .section-eyebrow { color: rgba(250,248,244,0.5); }
+    #skills .section-eyebrow::before { background: rgba(250,248,244,0.5); }
+    #skills .section-heading { color: var(--cream); }
+    #skills .section-heading em { color: var(--amber); }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-top: 4rem;
+      align-items: start;
+    }
+
+    .skills-description {
+      font-size: 1.08rem;
+      font-weight: 400;
+      color: rgba(250,248,244,0.8);
+      line-height: 1.85;
+    }
+
+    .skills-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-pill {
+      padding: 0.55rem 1.25rem;
+      border: 1px solid rgba(250,248,244,0.25);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(250,248,244,0.85);
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .skill-pill:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: rgba(193,125,60,0.08);
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--cream); }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      margin-top: 4rem;
+    }
+
+    .edu-col-label {
+      font-family: 'Cormorant SC', serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-entries { display: flex; flex-direction: column; }
+
+    .edu-entry {
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: start;
+    }
+    .edu-entry:last-child { border-bottom: none; }
+
+    .edu-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+      padding-bottom: 0.04em;
+      margin-bottom: 0.3rem;
+    }
+    .edu-institution {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .edu-grade {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--green);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--cream2);
+      text-align: center;
+      padding: 9rem 5rem;
+    }
+
+    .contact-pre {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(3rem, 7vw, 7rem);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      padding-bottom: 0.08em;
+      margin-bottom: 2.5rem;
+    }
+    .contact-heading em { font-style: italic; color: var(--green); }
+
+    .contact-email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Cormorant SC', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .contact-email-link:hover { color: var(--green); border-color: var(--green); }
+    .contact-email-link svg { color: var(--green); transition: transform 0.2s; }
+    .contact-email-link:hover svg { transform: translateX(4px); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--cream2);
+    }
+    footer span {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .footer-logo {
+      font-family: 'Cormorant SC', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--green);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav { padding: 1.25rem 2.5rem; }
+      section { padding: 5rem 2.5rem; }
+      .hero { padding: 8rem 2.5rem 5rem; grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-location { left: 2.5rem; }
+      .ornament { padding: 0 2.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .exp-item { grid-template-columns: 1fr; gap: 1.5rem; }
+      .skills-layout { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; gap: 3rem; }
+      footer { padding: 2rem 2.5rem; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      #contact { padding: 6rem 2.5rem; }
+      .portfolio-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-logo">Srikar Sai P.</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-tag">Senior Content Marketer</div>
+    <h1 class="hero-name">
+      Srikar<br>
+      Sai P
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">
+      B2B SaaS content marketer with 5+ years at the intersection of cybersecurity, compliance, and demand generation. I build content systems that move pipeline.
+    </p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">
+        View My Work
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="mailto:srikarsai322@gmail.com" class="btn-link">Say Hello</a>
+    </div>
+    <div class="hero-location">Bangalore, India</div>
+  </section>
+
+  <div class="ornament" aria-hidden="true">
+    <div class="ornament-line"></div>
+    <div class="ornament-mark">✦</div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-eyebrow reveal">About</div>
+    <h2 class="section-heading reveal">The story <em>behind the words</em></h2>
+    <div class="about-grid">
+      <div class="about-text reveal reveal-delay-1">
+        <p>
+          I'm a B2B SaaS content marketer with 5+ years of experience producing high-impact content for cybersecurity and compliance brands.
+        </p>
+        <p>
+          My core belief is simple. Every content project must be tied to outcomes, not just output. I think about impact across multiple axes like brand authority, pipeline contribution, SEO footprint, and sales enablement. More importantly, I think about this at an org level, not just within the content function, because the best content strategies are the ones aligned with where the business is headed.
+        </p>
+        <p>
+          Over the years, I've gotten good at building scalable content systems and simplifying complex technical narratives (think SIEM, SOAR, SASE, GRC) for wider audiences. But I also know how to speak the language of practitioners, the engineers, the security analysts, the compliance leads who can smell fluff from a mile away. I think every content marketer needs to be a chameleon. Shifting tone, depth, and framing depending on who's reading. That's what makes content actually land.
+        </p>
+        <p>
+          I also love experimenting and using a data-backed approach to testing what works. I'm always learning by doing. If there's something I don't know, I dive in and practice until I do. Lately, that's meant embracing Claude Code to bolster content workflows, building research pipelines and competitive intelligence frameworks that genuinely increase team output without cutting corners on depth.
+        </p>
+      </div>
+      <div class="about-aside reveal reveal-delay-2">
+        <div class="aside-card">
+          <div class="aside-card-label">Certifications</div>
+          <div class="aside-certifications">
+            <div class="cert-line">ISO-27001 Lead Auditor Certification, 2026</div>
+            <div class="cert-line">HubSpot Content Marketing Certification, 2021</div>
+            <div class="cert-line">Google SEO Fundamentals</div>
+          </div>
+        </div>
+        <div class="aside-card">
+          <div class="aside-card-label">Contact</div>
+          <div class="aside-contact">
+            <a href="mailto:srikarsai322@gmail.com">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              srikarsai322@gmail.com
+            </a>
+            <a href="#">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Bangalore, India
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true">
+    <div class="ornament-line"></div>
+    <div class="ornament-mark">✦</div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="portfolio-header">
+      <div>
+        <div class="section-eyebrow reveal">Portfolio</div>
+        <h2 class="section-heading reveal">Selected <em>work</em></h2>
+      </div>
+      <div class="filter-tabs reveal">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="case-study">Case Studies</button>
+        <button class="filter-tab" data-filter="ebook">Ebooks</button>
+        <button class="filter-tab" data-filter="one-pager">One-Pagers</button>
+        <button class="filter-tab" data-filter="whitepaper">Whitepapers</button>
+        <button class="filter-tab" data-filter="newsletter">Newsletters</button>
+        <button class="filter-tab" data-filter="blog">Blogs</button>
+      </div>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- BLOGS -->
+      <a class="p-card reveal" href="https://sprinto.com/blog/why-autonomous-trust-is-the-way-forward/" target="_blank" rel="noopener" data-category="blog">
+        <div class="p-cat">Blog</div>
+        <div class="p-card-title">Why Autonomous Trust Is the Way Forward</div>
+        <div class="p-card-desc">A long-form editorial on the evolution of GRC, from manual spreadsheets to rules-based automation to always-on autonomous trust systems. Written to anchor Sprinto's rebrand as an Autonomous Trust Platform.</div>
+        <div class="p-card-link">Read Article →</div>
+      </a>
+
+      <a class="p-card reveal reveal-delay-1" href="https://sprinto.com/blog/proving-ai-trust-how-leading-organizations-are-getting-it-right/" target="_blank" rel="noopener" data-category="blog">
+        <div class="p-cat">Blog</div>
+        <div class="p-card-title">Proving AI Trust: How Leading Organizations Are Getting It Right</div>
+        <div class="p-card-desc">A deep dive into how organizations are building verifiable trust around AI systems, covering frameworks, governance, and real-world approaches.</div>
+        <div class="p-card-link">Read Article →</div>
+      </a>
+
+      <!-- NEWSLETTERS -->
+      <a class="p-card reveal" href="https://19582489.hubspotpreview-na1.com/_hcms/preview/email/204293237881?portalId=19582489&preview_key=XgXrSeNW&_preview=true&from_buffer=false&hsPreviewerApp=email&cacheBust=0" target="_blank" rel="noopener" data-category="newsletter">
+        <div class="p-cat">Newsletter</div>
+        <div class="p-card-title">What a 2018 GDPR Research Paper Got Uncomfortably Right</div>
+        <div class="p-card-desc">A sharp analysis of GDPR predictions that aged well, translating regulatory complexity into a compelling narrative.</div>
+        <div class="p-card-link">Read →</div>
+      </a>
+
+      <a class="p-card reveal reveal-delay-1" href="https://19582489.hubspotpreview-na1.com/_hcms/preview/email/201971436098?portalId=19582489&preview_key=XCBhnOBn&_preview=true&from_buffer=false&hsPreviewerApp=email&cacheBust=0" target="_blank" rel="noopener" data-category="newsletter">
+        <div class="p-cat">Newsletter</div>
+        <div class="p-card-title">Curious How Cookies Turned Into a €150M Fine?</div>
+        <div class="p-card-desc">Unpacking how cookie consent violations escalated into one of Europe's largest GDPR fines, told with clarity and context.</div>
+        <div class="p-card-link">Read →</div>
+      </a>
+
+      <!-- CASE STUDIES -->
+      <a class="p-card reveal" href="https://sprinto.com/case-study/ferve-kantanna-x-sprinto/" target="_blank" rel="noopener" data-category="case-study">
+        <div class="p-cat">Case Study</div>
+        <div class="p-card-title">Ferve Kantanna × Sprinto</div>
+        <div class="p-card-desc">End-to-end case study from customer interviews to published proof-point asset, contributing directly to down-funnel conversion across active sales cycles.</div>
+        <div class="p-card-link">Read Case Study →</div>
+      </a>
+
+      <a class="p-card reveal reveal-delay-1" href="https://drive.google.com/file/d/15jVfJgIQfxNJTrwkourhPozt-XarjM1t/view?usp=sharing" target="_blank" rel="noopener" data-category="case-study">
+        <div class="p-cat">Case Study</div>
+        <div class="p-card-title">Prometeia × Sprinto</div>
+        <div class="p-card-desc">Customer success story capturing how Prometeia streamlined compliance and achieved audit-readiness with Sprinto's automation platform.</div>
+        <div class="p-card-link">Read Case Study →</div>
+      </a>
+
+      <!-- EBOOKS, WHITEPAPERS, ONE-PAGERS -->
+      <a class="p-card reveal" href="https://drive.google.com/file/d/1jItzufqjyjQsOKUHM7qxJ59gXGvEB_5Y/view?usp=sharing" target="_blank" rel="noopener" data-category="ebook">
+        <div class="p-cat">Ebook</div>
+        <div class="p-card-title">Audit-First Evidence Database Template</div>
+        <div class="p-card-desc">A practical ebook helping security and compliance teams build and maintain an audit-ready evidence database, designed as a high-intent lead magnet.</div>
+        <div class="p-card-link">View Ebook →</div>
+      </a>
+
+      <a class="p-card reveal reveal-delay-1" href="https://drive.google.com/file/d/1oAmPsbwAVOIDhFEupbu15WvyWFf8UYyL/view?usp=sharing" target="_blank" rel="noopener" data-category="whitepaper">
+        <div class="p-cat">Whitepaper</div>
+        <div class="p-card-title">The Network for Digital Business: SASE</div>
+        <div class="p-card-desc">Deep-dive into SASE architecture for modern enterprises, written for both technical and executive audiences.</div>
+        <div class="p-card-link">View Whitepaper →</div>
+      </a>
+
+      <a class="p-card reveal reveal-delay-2" href="https://drive.google.com/file/d/1iOPwUcMzF6tK9YToq5NOxREPRG33lft6/view?usp=sharing" target="_blank" rel="noopener" data-category="ebook">
+        <div class="p-cat">Ebook</div>
+        <div class="p-card-title">10 Steps for SMB Owners to Sail Through a Sea of Cyber Danger</div>
+        <div class="p-card-desc">A practical cybersecurity ebook written for SMB owners, breaking down 10 actionable steps to navigate growing cyber threats without enterprise-level resources.</div>
+        <div class="p-card-link">View Ebook →</div>
+      </a>
+
+      <a class="p-card reveal reveal-delay-2" href="https://drive.google.com/file/d/19lDboepK-HZtkyj42N_rANLfEvhf-eLx/view?usp=sharing" target="_blank" rel="noopener" data-category="one-pager">
+        <div class="p-cat">One-Pager</div>
+        <div class="p-card-title">StrangeBee Incident Management</div>
+        <div class="p-card-desc">A concise one-pager positioning StrangeBee's incident management capabilities for security decision-makers.</div>
+        <div class="p-card-link">View →</div>
+      </a>
+
+      <!-- PRODUCT BLOGS -->
+      <a class="p-card reveal" href="https://sprinto.com/blog/introducing-sprinto-ai/" target="_blank" rel="noopener" data-category="blog">
+        <div class="p-cat">Product Update</div>
+        <div class="p-card-title">Introducing Sprinto AI</div>
+        <div class="p-card-desc">GTM launch content for Sprinto AI, covering the product vision, AI Playground, infinite framework mapping, and how it transforms manual compliance into continuous automated workflows.</div>
+        <div class="p-card-link">Read Article →</div>
+      </a>
+
+      <a class="p-card reveal reveal-delay-1" href="https://sprinto.com/blog/introducing-ai-powered-compliance-knowledge-toolkit/" target="_blank" rel="noopener" data-category="blog">
+        <div class="p-cat">Product Update</div>
+        <div class="p-card-title">Introducing the AI-Powered Compliance Knowledge Toolkit</div>
+        <div class="p-card-desc">GTM launch content for Sprinto's AI compliance knowledge toolkit, built to cut research time and surface actionable regulatory guidance for GRC teams.</div>
+        <div class="p-card-link">Read Article →</div>
+      </a>
+
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true">
+    <div class="ornament-line"></div>
+    <div class="ornament-mark">✦</div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-eyebrow reveal">Experience</div>
+    <h2 class="section-heading reveal">Where I've <em>worked</em></h2>
+
+    <div class="exp-grid">
+
+      <div class="exp-item reveal">
+        <div class="exp-sidebar">
+          <div class="exp-company">Sprinto</div>
+          <div class="exp-period">April 2025 – Present</div>
+          <div class="exp-badge">Current Role</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Senior Content <em>Marketer</em></div>
+          <ul class="exp-bullets">
+            <li>Grew and maintained <strong>60K+ monthly blog sessions</strong>, holding conversion rates steady amid fundamental search algorithm shifts and supporting a pipeline generating <strong>50+ SQLs per month</strong></li>
+            <li>Supported product GTM launches including Sprinto AI, developing messaging, launch assets, and enablement content that drove <strong>multiple signups on launch day</strong></li>
+            <li>Owned the end-to-end case study program: customer interviews, review cycles, and proof-point assets that measurably improved down-funnel conversion across active sales cycles</li>
+            <li>Led lead magnet campaigns generating <strong>700+ high-intent downloads</strong>, targeting MM, ABM, and broader audience segments</li>
+            <li>Grew newsletter subscriber count <strong>2× within 8 months</strong> through owned and paid distribution</li>
+            <li>Built AI-powered content systems using Claude Code including competitor mapping frameworks and research pipelines that increased team output and content velocity</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-sidebar">
+          <div class="exp-company">Freelance</div>
+          <div class="exp-period">Sept 2020 – March 2025</div>
+          <div class="exp-badge">4.5 Years</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">B2B IT & Cybersecurity <em>Writer</em></div>
+          <ul class="exp-bullets">
+            <li>Produced content for MSPs, cybersecurity vendors, and marketing agencies across blog posts, whitepapers, industry reports, case studies, landing pages, and knowledge bases</li>
+            <li>Covered SIEM, SOAR, DLP, incident response, threat detection, and endpoint security, translating complex concepts for practitioner and executive audiences</li>
+            <li>Increased organic traffic <strong>by 25% within 5 months</strong> by targeting long-tail keywords across cybersecurity and compliance topics</li>
+            <li>Boosted conversion <strong>by 15%</strong> during sales calls by refining messaging to articulate product benefits for security buyers</li>
+            <li>Enhanced email conversion rates <strong>by 30%</strong> using an eBook as a lead magnet</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-eyebrow reveal">Skills</div>
+    <h2 class="section-heading reveal">What I <em>bring</em></h2>
+    <div class="skills-layout">
+      <p class="skills-description reveal">
+        Five years building content that earns attention and converts it. I work at the intersection of strategy and craft, comfortable in a doc writing a case study, in a spreadsheet mapping a content system, or in a terminal building a research pipeline.
+      </p>
+      <div class="skills-cloud reveal reveal-delay-1">
+        <span class="skill-pill">Content Strategy</span>
+        <span class="skill-pill">Copywriting</span>
+        <span class="skill-pill">SEO & AEO Optimization</span>
+        <span class="skill-pill">Product GTM</span>
+        <span class="skill-pill">Demand Generation</span>
+        <span class="skill-pill">Case Study Development</span>
+        <span class="skill-pill">Lead Magnet Campaigns</span>
+        <span class="skill-pill">Newsletter Growth</span>
+        <span class="skill-pill">AI Content Systems</span>
+        <span class="skill-pill">Sales Enablement</span>
+        <span class="skill-pill">Cross-functional Collaboration</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament" style="background: var(--green);" aria-hidden="true">
+    <div class="ornament-line" style="background: rgba(250,248,244,0.15);"></div>
+    <div class="ornament-mark" style="color: rgba(250,248,244,0.2);">✦</div>
+    <div class="ornament-line" style="background: rgba(250,248,244,0.15);"></div>
+  </div>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-eyebrow reveal">Education</div>
+    <h2 class="section-heading reveal">Background &amp; <em>Credentials</em></h2>
+    <div class="edu-entries reveal reveal-delay-1" style="max-width: 600px; margin-top: 3rem;">
+      <div class="edu-entry">
+        <div>
+          <div class="edu-name">Bachelor of Commerce</div>
+          <div class="edu-institution">Dayananda Sagar College, Bangalore, 2022</div>
+        </div>
+        <div class="edu-grade">8.0</div>
+      </div>
+      <div class="edu-entry">
+        <div>
+          <div class="edu-name">ISC 12th</div>
+          <div class="edu-institution">Christ Academy, Bangalore, 2019</div>
+        </div>
+        <div class="edu-grade">7.8</div>
+      </div>
+      <div class="edu-entry">
+        <div>
+          <div class="edu-name">ICSE 10th</div>
+          <div class="edu-institution">Christ Academy, Bangalore, 2017</div>
+        </div>
+        <div class="edu-grade">9.6</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true">
+    <div class="ornament-line"></div>
+    <div class="ornament-mark">✦</div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="contact-heading reveal">Let's build<br>something <em>together</em></h2>
+    <a href="mailto:srikarsai322@gmail.com" class="contact-email-link reveal">
+      srikarsai322@gmail.com
+      <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
+        <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Srikar Sai P. All rights reserved.</span>
+    <div class="footer-logo">SSP</div>
+    <span>Bangalore, India</span>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          ro.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => ro.observe(el));
+
+    // Portfolio filter
+    const tabs = document.querySelectorAll('.filter-tab');
+    const cards = document.querySelectorAll('.p-card');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const f = tab.dataset.filter;
+        cards.forEach(card => {
+          const show = f === 'all' || card.dataset.category === f;
+          card.style.display = show ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
